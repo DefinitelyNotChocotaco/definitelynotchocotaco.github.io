@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sameer makes things</title>
+<meta name="description" content="Games, and agents that help people make games. Made by Sameer Chauhan.">
+<meta name="theme-color" content="#ffd75e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23ffd75e'/><rect x='3' y='3' width='10' height='9' fill='%231b1430'/><rect x='5' y='6' width='2' height='3' fill='%235ee0e0'/><rect x='9' y='6' width='2' height='3' fill='%235ee0e0'/></svg>">
+<style>
+@font-face { font-family: Bagel; src: url(assets/bagel-fat-one-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Atkinson; src: url(assets/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Atkinson; font-weight: 700; src: url(assets/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --gold: #ffd75e;
+  --ink: #1b1430;
+  --indigo: #2a2245;
+  --cream: #fff8ec;
+  --pink: #ff4f8b;
+  --cyan: #5ee0e0;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--gold); color: var(--ink); font: 1.1875rem/1.55 Atkinson, system-ui, sans-serif; }
+h1, h2 { font-family: Bagel, Atkinson, sans-serif; font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.9rem, 9vw, 7.25rem); letter-spacing: -.015em; max-width: 13ch; }
+h1 span { display: block; }
+h2 { font-size: clamp(2.3rem, 5.5vw, 4.25rem); }
+p { margin: 0; max-width: 36rem; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .1em; }
+a:hover { text-decoration-thickness: .2em; }
+:focus-visible { outline: 4px solid var(--pink); outline-offset: 3px; }
+
+.hello { padding: clamp(2.5rem, 7vw, 5.5rem) var(--edge) clamp(1.75rem, 4vw, 3rem); }
+.hello p { margin-top: 1.25rem; font-size: 1.375rem; max-width: 44rem; }
+
+/* The stage: Gambit's hero, programmed by the visitor. */
+.stage { background: var(--indigo); color: var(--cream); }
+.stage canvas { display: block; width: 100%; height: 216px; image-rendering: pixelated; }
+.program { padding: 1.5rem var(--edge) 2rem; display: grid; gap: 1rem; }
+.rule { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .625rem; }
+.rule legend { float: left; width: 4rem; font: 400 1.6rem/1 Bagel, sans-serif; }
+.card { position: relative; }
+.card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.card span { display: block; padding: .5rem .95rem; background: var(--cream); color: var(--ink); border-radius: 4px; box-shadow: 0 5px 0 #8a7cc4; }
+.card input:hover + span { background: #fff; }
+.card input:checked + span { background: var(--cyan); box-shadow: 0 2px 0 #2a8fb0; transform: translateY(3px); font-weight: 700; }
+.card input:focus-visible + span { outline: 4px solid var(--pink); outline-offset: 3px; }
+.outcome { min-height: 1.55em; font-weight: 700; color: var(--gold); }
+
+.thing { padding: clamp(3rem, 8vw, 6.5rem) var(--edge); }
+.thing p { margin-top: 1rem; }
+.thing img { display: block; max-width: 100%; height: auto; border: 4px solid var(--ink); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.75rem; }
+.play { display: inline-block; padding: .7rem 1.4rem; background: var(--ink); color: var(--gold); font: 400 1.35rem/1.2 Bagel, sans-serif; text-decoration: none; }
+.play:hover { background: var(--pink); color: var(--ink); }
+
+.gambit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.mixer { background: var(--cream); }
+.mixer .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 1rem clamp(2rem, 6vw, 6rem); align-items: start; margin-bottom: 2.5rem; }
+.mixer .about p { margin-top: 0; }
+.mixer img { width: 100%; }
+
+footer { padding: clamp(2.5rem, 6vw, 4.5rem) var(--edge); }
+footer p { max-width: 44rem; font-size: 1.375rem; }
+
+@media (max-width: 46rem) {
+  .gambit, .mixer .about { grid-template-columns: minmax(0, 1fr); }
+  .rule legend { float: none; width: 100%; padding-bottom: .5rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hello">
+  <h1><span>Hi, I’m Sameer.</span> I make cool things with cool people.</h1>
+  <p>Lately that’s games, and agents that help people make games.</p>
+</header>
+
+<main>
+  <section class="stage" aria-label="Program the hero">
+    <canvas id="stage" height="36" aria-hidden="true"></canvas>
+    <form class="program" id="program">
+      <p>You can’t control this little guy. You can only program him.</p>
+      <fieldset class="rule">
+        <legend>If</legend>
+        <label class="card"><input type="radio" name="if" value="slime" checked><span>a slime shows up</span></label>
+        <label class="card"><input type="radio" name="if" value="bat"><span>a bat shows up</span></label>
+        <label class="card"><input type="radio" name="if" value="none"><span>nobody shows up</span></label>
+      </fieldset>
+      <fieldset class="rule">
+        <legend>then</legend>
+        <label class="card"><input type="radio" name="then" value="strike" checked><span>strike</span></label>
+        <label class="card"><input type="radio" name="then" value="dance"><span>dance</span></label>
+        <label class="card"><input type="radio" name="then" value="run"><span>run away</span></label>
+      </fieldset>
+      <p class="outcome" id="outcome" role="status"></p>
+    </form>
+  </section>
+
+  <section class="thing gambit">
+    <div>
+      <h2>Gambit</h2>
+      <p>That was a tiny piece of it. Gambit is an idle RPG where you never touch the hero. You write his rules, watch him go, and work out why he just lost to a slime.</p>
+      <div class="links">
+        <a class="play" href="https://definitelynotchocotaco.github.io/gambit/">Play Gambit</a>
+        <a href="https://github.com/DefinitelyNotChocotaco/gambit">Read the code</a>
+      </div>
+    </div>
+    <img src="assets/gambit.webp" width="860" height="980" alt="Gambit in play: the hero fires at a bug at the top of a well. Below him is his whole program, one card that says Strike.">
+  </section>
+
+  <section class="thing mixer">
+    <div class="about">
+      <h2>Gear Mixer</h2>
+      <div>
+        <p>One song, a whole cast of characters, and every piece of gear plays a part. Swap someone’s weapon or crown and the song changes with it.</p>
+        <div class="links">
+          <a class="play" href="https://definitelynotchocotaco.github.io/gear-mixer-release/">Mix something</a>
+        </div>
+      </div>
+    </div>
+    <img src="assets/gear-mixer.webp" width="1280" height="800" alt="Gear Mixer: colored lanes for lead, accompaniment, bass and percussion, each played by a character’s gear.">
+  </section>
+</main>
+
+<footer>
+  <p>More of my stuff lives on <a href="https://github.com/DefinitelyNotChocotaco">GitHub</a>. The serious version of me lives on <a href="https://www.linkedin.com/in/sameerchauhan2">LinkedIn</a>.</p>
+</footer>
+
+<script>
+const ART = {"pal":{"k":"#1b1430","n":"#2a2245","i":"#3b3166","v":"#5a4a8f","l":"#8a7cc4","h":"#ffffff","w":"#fff8ec","c":"#f2e6c9","d":"#d9c49a","e":"#a88a5e","b":"#c8963e","B":"#8a5a2b","y":"#ffd75e","o":"#ff8a3d","r":"#e8443a","R":"#9e2a35","m":"#ff4f8b","M":"#a8326e","p":"#b45cd6","t":"#3fb8b0","T":"#1f6f78","g":"#6fd36b","G":"#2f8a4a","a":"#5ee0e0","A":"#2a8fb0","f":"#8fd3ff","F":"#4a7fd0","s":"#9a9ab0","S":"#5c5a78"},"hero":{"w":16,"h":18,"f":[["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkBk..",".kkbkbbAAbBkbBk.","..kBkbbbbBBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkbBk.",".kkBkbbAABBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkhhhhhhhhkBk.",".kbkakahhakakBk.",".kbkkakaakakkBk.","..kbAaaaaaaAbk..","...kkkkkkkkkkkk.",".kkcncccccncdbyk","kcdkbbbaabBkBBk.",".kkBkbbAABBkkk..","...kkbBkkbBk....","....kkkkkkkk...."],["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk..h","..kyybbbbbbbBkhy",".kybkkkkkkkkbBkh","akbkhhhhhhhhkBk.",".kbkakahhakakBk.","akbkkakaakakkBk.","..kbAaaaaaaAbkkk","...kkkkkkkkkkkyk",".kkcncccccncdkbk","kcdkbbbaabBkbBk.",".kkbkbbAABBkkk..","..kBkbbbbBBk....","...kkbBkkbBk....","....kkkkkkkk...."],["................","........kk.kk...",".......kyykbbk..","........kkBkk...",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkkhaaaaakkBk.",".kbkakaaaakakBk.",".kbkkaaaaaakkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...","kykcncccccncdkyk","kbkkbbaabBkkkbBk",".kkkbbAABBk.kk..","....kbBkkbBk....","....kkkkkkkk...."]]},"slime":{"w":14,"h":12,"f":[["..............","......kk......","....kkhmkk....","...khwmmmMk...","..khmmmmmmMk..","..akmmmmmmmMk.",".kmmhkmmhkmMk.",".kmmkkmmkkmMk.",".kmmmmmmmmmMk.","kmmmmkkmmmMka.",".kmmmmmmmmMMk.","..kkkkkkkkkk.."],["..............","..............","..............","......kk......","....kkhmkk....","..kkhwmmmMkk..","khmmmmmmmmMka.","kmmmhkmmhkmmMk","kmmmkkmmkkmmMk","kmmmmmkkmmmmMk","kMmmmmmmmmmMMk",".kkkkkkkkkkkk."]]},"bat":{"w":16,"h":10,"f":[["k..............k","kk...k....k...kk","kvk..kk..kk..kvk","kvpkkppkkppkkpvk",".kmpklpppppkpmk.",".kmvkphpphpkvmk.","..kvkpkppkpkvk..","..kkkppkkppkkk..",".....kvhvvk.....","......kkkk......"],[".....k....k.....",".....kk..kk.....",".kkkkppkkppkkkk.","kpppklpppppkpppk","kvmvkphpphpkvmvk","kvmvkpkppkpkvvvk","kvvkkppkkppkkvvk","kvk..kvhvvk..kvk","kk....kkkk....kk","k..............k"]]},"fx_slash":{"w":12,"h":12,"f":[["............","............",".........hhh",".......hhaa.",".....hhaaa..","....hhaaA...",".....aa.....","............","............","............","............","............"],["............","............",".........hhh",".......hhaaa",".....hhaaaA.","....hhaaAA..","....haaAA...","...haaAAA...","...haAAA....","..haaA......","..haA.......","..ha........"],["............","............",".........a.a",".......aa.A.","......aA.A..",".....aA.....","....aA......","...aA.......","...a........","..a.A.......","...A........","..a........."]]},"fx_puff":{"w":9,"h":9,"f":[[".........",".........","...hww...","..hwwwc..","..wwwcc..","..wccdl..","...cdl...",".........","........."],["..hw.hw..",".hwwhwwc.","hwwwwwwcc","wwwwwwccd","wwwwwccdd",".wwcccddl",".ccccddl.","..cdl.dl.","........."],[".hw...hw.","hwcl.hwcl",".cl...cl.",".........","....w....",".........",".hw...hw.","hwcl.hwcl",".cl...cl."],[".c.....c.","l.......l",".........",".........",".........",".........",".........","l.......l",".l.....l."]]},"tile_floor":{"w":16,"h":8,"f":[["kkkkkkkkkkkkkkkk","yyybbbbbyyybbbbb","bbbbbybbbbbbbyBb","BBBBBBBBBBBBBBBB","kkkkkkkkkkkkkkkk","sssssSSksssssSSk","SSSSSSSkSSSSSSSk","kkkkkkkkkkkkkkkk"]]}};
+const canvas = document.getElementById('stage'), g = canvas.getContext('2d');
+const form = document.getElementById('program'), outcome = document.getElementById('outcome');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const PX = 6, GROUND = 30;
+
+const ENDINGS = {
+  slime: { strike: 'A classic. The slime saw it coming.', dance: 'The slime had a great time and told its friends.', run: 'The slime just wanted to say hi.' },
+  bat: { strike: 'The bat has filed a bug report.', dance: 'The bat has better moves, honestly.', run: 'Fair. Bats are a lot.' },
+  none: { strike: 'He showed that air who’s boss.', dance: 'Dance like nobody’s watching. Nobody is.', run: 'Nobody was chasing him. Good cardio, though.' },
+};
+
+function draw(name, frame, x, y, flip) {
+  const s = ART[name], rows = s.f[frame % s.f.length];
+  for (let r = 0; r < s.h; r++) for (let c = 0; c < s.w; c++) {
+    const key = rows[r][flip ? s.w - 1 - c : c];
+    if (!ART.pal[key]) continue;
+    g.fillStyle = ART.pal[key];
+    g.fillRect(Math.round(x) + c, Math.round(y) - s.h + r, 1, 1);
+  }
+}
+
+let started = 0, rule = null, told = true;
+
+// One scene, 4.6 seconds: someone arrives, the hero follows his rule, everyone goes home.
+function scene(t) {
+  const W = canvas.width, home = Math.round(Math.min(W * .3, 60));
+  g.clearRect(0, 0, W, 36);
+  for (let x = 0; x < W; x += 16) draw('tile_floor', 0, x, GROUND + 8);
+  const beat = Math.floor(t * 2.5);
+  const idle = () => draw('hero', beat % 2, home, GROUND);
+  if (!rule) return idle();
+
+  const foe = rule.if === 'none' ? null : rule.if, then = rule.then;
+  const meet = home + 24, walk = Math.min(t / 1.6, 1);
+  let foeX = W + 4 + (meet - W - 4) * walk;
+  const foeY = foe === 'bat' ? GROUND - 6 - Math.round(Math.sin(t * 5) * 1.5) : GROUND;
+  const act = t - 1.7;
+
+  if (act < 0) { idle(); if (foe) draw(foe, Math.floor(t * 6), foeX, foeY); return; }
+
+  if (then === 'strike') {
+    if (act < .9) draw('hero', act < .3 ? 2 : 3, home, GROUND); else idle();
+    if (act > .3 && act < .75) draw('fx_slash', Math.floor((act - .3) / .15), home + 17, GROUND - 3);
+    if (foe) { if (act < .5) draw(foe, 0, foeX, foeY); else if (act < 1.1) draw('fx_puff', Math.floor((act - .5) / .15), foeX + 2, foeY - 1); }
+  } else if (then === 'dance') {
+    const hop = act < 2.4 ? Math.round(Math.abs(Math.sin(act * 7)) * 4) : 0;
+    draw('hero', act < 2.4 ? Math.floor(act * 4.5) % 2 : beat % 2, home, GROUND - hop, act < 2.4 && Math.floor(act * 2.2) % 2);
+    if (foe) {
+      const leave = Math.max(0, act - 2.2) * (W - meet) / 1.2;
+      draw(foe, Math.floor(act * 5), foeX + leave, foeY - (act < 2.2 ? Math.round(Math.abs(Math.cos(act * 7)) * 3) : 0));
+    }
+  } else {
+    const gone = home + 20, away = act < .8 ? act / .8 : act < 1.9 ? 1 : Math.max(0, 1 - (act - 1.9) / .8);
+    draw('hero', away > 0 && away < 1 ? 4 : beat % 2, home - gone * away, GROUND - (away > 0 && away < 1 ? Math.floor(act * 12) % 2 : 0), act < 1.9);
+    if (foe) draw(foe, Math.floor(act * 5), foeX + Math.max(0, act - 1.1) * (W - meet) / 1.2, foeY);
+  }
+}
+
+let last = 0;
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (now - last < 50) return;
+  last = now;
+  const t = Math.max(0, now - started) / 1000; // a frame's time can be just before the click's
+  if (!told && t > 2.6) { told = true; outcome.textContent = ENDINGS[rule.if][rule.then]; }
+  if (rule && t > 4.8) rule = null;
+  scene(rule ? t : now / 1000);
+}
+function run() {
+  const picked = new FormData(form);
+  rule = { if: picked.get('if'), then: picked.get('then') };
+  if (calm.matches) { outcome.textContent = ENDINGS[rule.if][rule.then]; scene(2.2); return; }
+  outcome.textContent = 'Running…'; started = performance.now(); told = false;
+}
+function fit() { canvas.width = Math.ceil(canvas.clientWidth / PX); scene(calm.matches && rule ? 2.2 : 0); }
+
+addEventListener('resize', fit);
+form.addEventListener('click', e => { if (e.target.matches('input')) run(); }); // click, so picking the same card replays it
+form.addEventListener('submit', e => e.preventDefault());
+fit();
+if (!calm.matches) { requestAnimationFrame(tick); setTimeout(() => rule || run(), 1200); }
+</script>
+</body>
+</html>
