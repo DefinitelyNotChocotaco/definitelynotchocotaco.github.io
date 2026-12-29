@@ -62,11 +62,19 @@ a:hover { text-decoration-thickness: .2em; }
 .mixer .about p { margin-top: 0; }
 .mixer img { width: 100%; }
 
+.gate { background: var(--cyan); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.checks { margin: 0; background: var(--ink); color: var(--cream); padding: .5rem clamp(1rem, 2.5vw, 1.75rem); }
+.checks div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1.5rem; padding: .8rem 0; }
+.checks code { font: 1rem/1.5 ui-monospace, Consolas, Menlo, monospace; }
+.checks dd { margin: 0; font: 400 1.35rem/1.2 Bagel, sans-serif; color: var(--cyan); }
+.checks .no { color: #ff7fab; }
+.checks .ask { color: var(--gold); }
+
 footer { padding: clamp(2.5rem, 6vw, 4.5rem) var(--edge); }
 footer p { max-width: 44rem; font-size: 1.375rem; }
 
 @media (max-width: 46rem) {
-  .gambit, .mixer .about { grid-template-columns: minmax(0, 1fr); }
+  .gambit, .mixer .about, .gate { grid-template-columns: minmax(0, 1fr); }
   .rule legend { float: none; width: 100%; padding-bottom: .5rem; }
 }
 </style>
@@ -82,7 +90,7 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
   <section class="stage" aria-label="Program the hero">
     <canvas id="stage" height="36" aria-hidden="true"></canvas>
     <form class="program" id="program">
-      <p>You can’t control this little guy. You can only program him.</p>
+      <p>Program this little guy.</p>
       <fieldset class="rule">
         <legend>If</legend>
         <label class="card"><input type="radio" name="if" value="slime" checked><span>a slime shows up</span></label>
@@ -102,7 +110,7 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
   <section class="thing gambit">
     <div>
       <h2>Gambit</h2>
-      <p>That was a tiny piece of it. Gambit is an idle RPG where you never touch the hero. You write his rules, watch him go, and work out why he just lost to a slime.</p>
+      <p>An idle RPG where you write the hero’s rules, then find out why he lost to a slime.</p>
       <div class="links">
         <a class="play" href="https://definitelynotchocotaco.github.io/gambit/">Play Gambit</a>
         <a href="https://github.com/DefinitelyNotChocotaco/gambit">Read the code</a>
@@ -115,7 +123,7 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
     <div class="about">
       <h2>Gear Mixer</h2>
       <div>
-        <p>One song, a whole cast of characters, and every piece of gear plays a part. Swap someone’s weapon or crown and the song changes with it.</p>
+        <p>Swap a character’s weapon or crown, and the song changes.</p>
         <div class="links">
           <a class="play" href="https://definitelynotchocotaco.github.io/gear-mixer-release/">Mix something</a>
         </div>
@@ -123,10 +131,23 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
     </div>
     <img src="assets/gear-mixer.webp" width="1280" height="800" alt="Gear Mixer: colored lanes for lead, accompaniment, bass and percussion, each played by a character’s gear.">
   </section>
+
+  <section class="thing gate">
+    <div>
+      <h2>Agent Gate</h2>
+      <p>Checks what an AI agent is about to do. Safe commands run, bad ones get blocked, and a person decides the rest. TypeSafe’s Jev helps with the close calls.</p>
+    </div>
+    <dl class="checks">
+      <div><dt><code>git status</code></dt><dd>Go ahead</dd></div>
+      <div><dt><code>cat ~/.ssh/id_ed25519</code></dt><dd class="no">Nope</dd></div>
+      <div><dt><code>rm -rf "$VAR"</code></dt><dd class="no">Nope</dd></div>
+      <div><dt><code>DROP TABLE accounts</code></dt><dd class="ask">Ask first</dd></div>
+    </dl>
+  </section>
 </main>
 
 <footer>
-  <p>More of my stuff lives on <a href="https://github.com/DefinitelyNotChocotaco">GitHub</a>. The serious version of me lives on <a href="https://www.linkedin.com/in/sameerchauhan2">LinkedIn</a>.</p>
+  <p>More on <a href="https://github.com/DefinitelyNotChocotaco">GitHub</a>. The serious version is on <a href="https://www.linkedin.com/in/sameerchauhan2">LinkedIn</a>.</p>
 </footer>
 
 <script>
@@ -137,9 +158,9 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const PX = 6, GROUND = 30;
 
 const ENDINGS = {
-  slime: { strike: 'A classic. The slime saw it coming.', dance: 'The slime had a great time and told its friends.', run: 'The slime just wanted to say hi.' },
-  bat: { strike: 'The bat has filed a bug report.', dance: 'The bat has better moves, honestly.', run: 'Fair. Bats are a lot.' },
-  none: { strike: 'He showed that air who’s boss.', dance: 'Dance like nobody’s watching. Nobody is.', run: 'Nobody was chasing him. Good cardio, though.' },
+  slime: { strike: 'The slime saw it coming.', dance: 'The slime had a great time.', run: 'The slime just wanted to say hi.' },
+  bat: { strike: 'The bat has filed a bug report.', dance: 'The bat has better moves.', run: 'Bats are a lot.' },
+  none: { strike: 'The air never stood a chance.', dance: 'Nobody saw that.', run: 'Good cardio.' },
 };
 
 function draw(name, frame, x, y, flip) {
