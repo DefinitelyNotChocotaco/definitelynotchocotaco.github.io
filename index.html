@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sameer makes things</title>
-<meta name="description" content="Games, and agents that help people make games. Made by Sameer Chauhan.">
+<meta name="description" content="Games, and AI agents that help people make them. Made by Sameer Chauhan.">
 <meta name="theme-color" content="#ffd75e">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23ffd75e'/><rect x='3' y='3' width='10' height='9' fill='%231b1430'/><rect x='5' y='6' width='2' height='3' fill='%235ee0e0'/><rect x='9' y='6' width='2' height='3' fill='%235ee0e0'/></svg>">
 <style>
@@ -83,14 +83,14 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
 
 <header class="hello">
   <h1><span>Hi, I’m Sameer.</span> I make cool things with cool people.</h1>
-  <p>Lately that’s games, and agents that help people make games.</p>
+  <p>Lately that’s games, and AI agents that help people make them.</p>
 </header>
 
 <main>
   <section class="stage" aria-label="Program the hero">
     <canvas id="stage" height="36" aria-hidden="true"></canvas>
     <form class="program" id="program">
-      <p>Program this little guy.</p>
+      <p>Pick a rule for this little guy.</p>
       <fieldset class="rule">
         <legend>If</legend>
         <label class="card"><input type="radio" name="if" value="slime" checked><span>a slime shows up</span></label>
@@ -99,8 +99,8 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
       </fieldset>
       <fieldset class="rule">
         <legend>then</legend>
-        <label class="card"><input type="radio" name="then" value="strike" checked><span>strike</span></label>
-        <label class="card"><input type="radio" name="then" value="dance"><span>dance</span></label>
+        <label class="card"><input type="radio" name="then" value="strike"><span>strike</span></label>
+        <label class="card"><input type="radio" name="then" value="dance" checked><span>dance</span></label>
         <label class="card"><input type="radio" name="then" value="run"><span>run away</span></label>
       </fieldset>
       <p class="outcome" id="outcome" role="status"></p>
@@ -111,12 +111,13 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
     <div>
       <h2>Gambit</h2>
       <p>An idle RPG where you write the hero’s rules, then find out why he lost to a slime.</p>
+      <p>Exploring what it takes to make a whole browser game with AI: mechanics, art, sound, performance and everything in between.</p>
       <div class="links">
         <a class="play" href="https://definitelynotchocotaco.github.io/gambit/">Play Gambit</a>
         <a href="https://github.com/DefinitelyNotChocotaco/gambit">Read the code</a>
       </div>
     </div>
-    <img src="assets/gambit.webp" width="860" height="980" alt="Gambit in play: the hero fires at a bug at the top of a well. Below him is his whole program, one card that says Strike.">
+    <img src="assets/gambit.webp" width="860" height="1488" alt="Gambit in play on stage 24: the hero lands a five-step chain on a bug at the top of a well. Below him are the first two of his rules, Strike and Freeze, chained together.">
   </section>
 
   <section class="thing mixer">
@@ -124,6 +125,7 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
       <h2>Gear Mixer</h2>
       <div>
         <p>Swap a character’s weapon or crown, and the song changes.</p>
+        <p>I made this at Bonfire Studios. The music is by our audio team. Hear more on the <a href="https://open.spotify.com/album/1Axv5qsg53KMdaWu7S4lzl">Arkheron soundtrack</a>.</p>
         <div class="links">
           <a class="play" href="https://definitelynotchocotaco.github.io/gear-mixer-release/">Mix something</a>
         </div>
@@ -135,7 +137,8 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
   <section class="thing gate">
     <div>
       <h2>Agent Gate</h2>
-      <p>Checks what an AI agent is about to do. Safe commands run, bad ones get blocked, and a person decides the rest. TypeSafe’s Jev helps with the close calls.</p>
+      <p>I wanted my AI agent to ask me before it does something dumb. My rules catch the obvious stuff, and TypeSafe’s Jev model scores the rest.</p>
+      <p>I started on it in early 2026, and it works with any model.</p>
     </div>
     <dl class="checks">
       <div><dt><code>git status</code></dt><dd>Go ahead</dd></div>
@@ -151,16 +154,16 @@ footer p { max-width: 44rem; font-size: 1.375rem; }
 </footer>
 
 <script>
-const ART = {"pal":{"k":"#1b1430","n":"#2a2245","i":"#3b3166","v":"#5a4a8f","l":"#8a7cc4","h":"#ffffff","w":"#fff8ec","c":"#f2e6c9","d":"#d9c49a","e":"#a88a5e","b":"#c8963e","B":"#8a5a2b","y":"#ffd75e","o":"#ff8a3d","r":"#e8443a","R":"#9e2a35","m":"#ff4f8b","M":"#a8326e","p":"#b45cd6","t":"#3fb8b0","T":"#1f6f78","g":"#6fd36b","G":"#2f8a4a","a":"#5ee0e0","A":"#2a8fb0","f":"#8fd3ff","F":"#4a7fd0","s":"#9a9ab0","S":"#5c5a78"},"hero":{"w":16,"h":18,"f":[["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkBk..",".kkbkbbAAbBkbBk.","..kBkbbbbBBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkbBk.",".kkBkbbAABBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkhhhhhhhhkBk.",".kbkakahhakakBk.",".kbkkakaakakkBk.","..kbAaaaaaaAbk..","...kkkkkkkkkkkk.",".kkcncccccncdbyk","kcdkbbbaabBkBBk.",".kkBkbbAABBkkk..","...kkbBkkbBk....","....kkkkkkkk...."],["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk..h","..kyybbbbbbbBkhy",".kybkkkkkkkkbBkh","akbkhhhhhhhhkBk.",".kbkakahhakakBk.","akbkkakaakakkBk.","..kbAaaaaaaAbkkk","...kkkkkkkkkkkyk",".kkcncccccncdkbk","kcdkbbbaabBkbBk.",".kkbkbbAABBkkk..","..kBkbbbbBBk....","...kkbBkkbBk....","....kkkkkkkk...."],["................","........kk.kk...",".......kyykbbk..","........kkBkk...",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkkhaaaaakkBk.",".kbkakaaaakakBk.",".kbkkaaaaaakkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...","kykcncccccncdkyk","kbkkbbaabBkkkbBk",".kkkbbAABBk.kk..","....kbBkkbBk....","....kkkkkkkk...."]]},"slime":{"w":14,"h":12,"f":[["..............","......kk......","....kkhmkk....","...khwmmmMk...","..khmmmmmmMk..","..akmmmmmmmMk.",".kmmhkmmhkmMk.",".kmmkkmmkkmMk.",".kmmmmmmmmmMk.","kmmmmkkmmmMka.",".kmmmmmmmmMMk.","..kkkkkkkkkk.."],["..............","..............","..............","......kk......","....kkhmkk....","..kkhwmmmMkk..","khmmmmmmmmMka.","kmmmhkmmhkmmMk","kmmmkkmmkkmmMk","kmmmmmkkmmmmMk","kMmmmmmmmmmMMk",".kkkkkkkkkkkk."]]},"bat":{"w":16,"h":10,"f":[["k..............k","kk...k....k...kk","kvk..kk..kk..kvk","kvpkkppkkppkkpvk",".kmpklpppppkpmk.",".kmvkphpphpkvmk.","..kvkpkppkpkvk..","..kkkppkkppkkk..",".....kvhvvk.....","......kkkk......"],[".....k....k.....",".....kk..kk.....",".kkkkppkkppkkkk.","kpppklpppppkpppk","kvmvkphpphpkvmvk","kvmvkpkppkpkvvvk","kvvkkppkkppkkvvk","kvk..kvhvvk..kvk","kk....kkkk....kk","k..............k"]]},"fx_slash":{"w":12,"h":12,"f":[["............","............",".........hhh",".......hhaa.",".....hhaaa..","....hhaaA...",".....aa.....","............","............","............","............","............"],["............","............",".........hhh",".......hhaaa",".....hhaaaA.","....hhaaAA..","....haaAA...","...haaAAA...","...haAAA....","..haaA......","..haA.......","..ha........"],["............","............",".........a.a",".......aa.A.","......aA.A..",".....aA.....","....aA......","...aA.......","...a........","..a.A.......","...A........","..a........."]]},"fx_puff":{"w":9,"h":9,"f":[[".........",".........","...hww...","..hwwwc..","..wwwcc..","..wccdl..","...cdl...",".........","........."],["..hw.hw..",".hwwhwwc.","hwwwwwwcc","wwwwwwccd","wwwwwccdd",".wwcccddl",".ccccddl.","..cdl.dl.","........."],[".hw...hw.","hwcl.hwcl",".cl...cl.",".........","....w....",".........",".hw...hw.","hwcl.hwcl",".cl...cl."],[".c.....c.","l.......l",".........",".........",".........",".........",".........","l.......l",".l.....l."]]},"tile_floor":{"w":16,"h":8,"f":[["kkkkkkkkkkkkkkkk","yyybbbbbyyybbbbb","bbbbbybbbbbbbyBb","BBBBBBBBBBBBBBBB","kkkkkkkkkkkkkkkk","sssssSSksssssSSk","SSSSSSSkSSSSSSSk","kkkkkkkkkkkkkkkk"]]}};
+const ART = {"pal":{"k":"#1b1430","n":"#2a2245","i":"#3b3166","v":"#5a4a8f","l":"#8a7cc4","h":"#ffffff","w":"#fff8ec","c":"#f2e6c9","d":"#d9c49a","e":"#a88a5e","b":"#c8963e","B":"#8a5a2b","y":"#ffd75e","o":"#ff8a3d","r":"#e8443a","R":"#9e2a35","m":"#ff4f8b","M":"#a8326e","p":"#b45cd6","t":"#3fb8b0","T":"#1f6f78","g":"#6fd36b","G":"#2f8a4a","a":"#5ee0e0","A":"#2a8fb0","f":"#8fd3ff","F":"#4a7fd0","s":"#9a9ab0","S":"#5c5a78"},"hero":{"w":16,"h":18,"f":[["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkBk..",".kkbkbbAAbBkbBk.","..kBkbbbbBBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkahaaaaaakBk.",".kbkakhaakhakBk.",".kbkakkaakkAkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...",".kkcncccccncdk..","kcdkbbbaabBkbBk.",".kkBkbbAABBkBBk.","...kkbBkkbBkkk..","....kkkkkkkk...."],["................",".......kk.......","......kybk......",".......kBk......",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkhhhhhhhhkBk.",".kbkakahhakakBk.",".kbkkakaakakkBk.","..kbAaaaaaaAbk..","...kkkkkkkkkkkk.",".kkcncccccncdbyk","kcdkbbbaabBkBBk.",".kkBkbbAABBkkk..","...kkbBkkbBk....","....kkkkkkkk...."],["......kk.kk.....",".....kyykbbk....","......kkBkk.....",".....kkkBkk.....","...kkyhybbbkk..h","..kyybbbbbbbBkhy",".kybkkkkkkkkbBkh","akbkhhhhhhhhkBk.",".kbkakahhakakBk.","akbkkakaakakkBk.","..kbAaaaaaaAbkkk","...kkkkkkkkkkkyk",".kkcncccccncdkbk","kcdkbbbaabBkbBk.",".kkbkbbAABBkkk..","..kBkbbbbBBk....","...kkbBkkbBk....","....kkkkkkkk...."],["................","........kk.kk...",".......kyykbbk..","........kkBkk...",".....kkkBkk.....","...kkyhybbbkk...","..kyybbbbbbbBk..",".kybkkkkkkkkbBk.",".kbkkhaaaaakkBk.",".kbkakaaaakakBk.",".kbkkaaaaaakkBk.","..kbAAAAAAAAbk..","...kkkkkkkkkk...","kykcncccccncdkyk","kbkkbbaabBkkkbBk",".kkkbbAABBk.kk..","....kbBkkbBk....","....kkkkkkkk...."]]},"slime":{"w":14,"h":12,"f":[["..............","......kk......","....kkhmkk....","...khwmmmMk...","..khmmmmmmMk..","..akmmmmmmmMk.",".kmmhkmmhkmMk.",".kmmkkmmkkmMk.",".kmmmmmmmmmMk.","kmmmmkkmmmMka.",".kmmmmmmmmMMk.","..kkkkkkkkkk.."],["..............","..............","..............","......kk......","....kkhmkk....","..kkhwmmmMkk..","khmmmmmmmmMka.","kmmmhkmmhkmmMk","kmmmkkmmkkmmMk","kmmmmmkkmmmmMk","kMmmmmmmmmmMMk",".kkkkkkkkkkkk."]]},"bat":{"w":16,"h":10,"f":[["k..............k","kk...k....k...kk","kvk..kk..kk..kvk","kvpkkppkkppkkpvk",".kmpklpppppkpmk.",".kmvkphpphpkvmk.","..kvkpkppkpkvk..","..kkkppkkppkkk..",".....kvhvvk.....","......kkkk......"],[".....k....k.....",".....kk..kk.....",".kkkkppkkppkkkk.","kpppklpppppkpppk","kvmvkphpphpkvmvk","kvmvkpkppkpkvvvk","kvvkkppkkppkkvvk","kvk..kvhvvk..kvk","kk....kkkk....kk","k..............k"]]},"fx_slash":{"w":12,"h":12,"f":[["............","............",".........hhh",".......hhaa.",".....hhaaa..","....hhaaA...",".....aa.....","............","............","............","............","............"],["............","............",".........hhh",".......hhaaa",".....hhaaaA.","....hhaaAA..","....haaAA...","...haaAAA...","...haAAA....","..haaA......","..haA.......","..ha........"],["............","............",".........a.a",".......aa.A.","......aA.A..",".....aA.....","....aA......","...aA.......","...a........","..a.A.......","...A........","..a........."]]},"fx_puff":{"w":9,"h":9,"f":[[".........",".........","...hww...","..hwwwc..","..wwwcc..","..wccdl..","...cdl...",".........","........."],["..hw.hw..",".hwwhwwc.","hwwwwwwcc","wwwwwwccd","wwwwwccdd",".wwcccddl",".ccccddl.","..cdl.dl.","........."],[".hw...hw.","hwcl.hwcl",".cl...cl.",".........","....w....",".........",".hw...hw.","hwcl.hwcl",".cl...cl."],[".c.....c.","l.......l",".........",".........",".........",".........",".........","l.......l",".l.....l."]]},"tile_floor":{"w":16,"h":8,"f":[["kkkkkkkkkkkkkkkk","yyybbbbbyyybbbbb","bbbbbybbbbbbbyBb","BBBBBBBBBBBBBBBB","kkkkkkkkkkkkkkkk","sssssSSksssssSSk","SSSSSSSkSSSSSSSk","kkkkkkkkkkkkkkkk"]]},"bat_dance":{"w":16,"h":15,"f":[["....k......k....","...kpk....kpk...","...kppkkkkppk...","k..kppppppppk..k","kk.kyyyyyyyyk.kk","kvkkyhykkyhykkvk","kpvkppkhhkppkvpk","kvpvkppppppkvpvk",".kvppmmmmmmppvk.","..kkpmmmmmmpkk..","....kpmmmmpk....","....kppppppk....",".....kpkkpk.....","....kyk..kyk....","....kkk..kkk...."],["....k......k....","...kpk....kpk...","...kppkkkkppk...","...kppppppppk..k","...kyyyyyyyyk.kk","...kyhykkyhykkvk","...kppkhhkppkvpk","..kkppppppppkpvk",".kvppmmmmmmppvk.","kvpkpmmmmmmpkk..","kvkkkpmmmmpk....","kk..kppppppk....",".....kpkkppkkk..","....kyk...kkyyk.","....kkk.....kkk."]]}};
 const canvas = document.getElementById('stage'), g = canvas.getContext('2d');
 const form = document.getElementById('program'), outcome = document.getElementById('outcome');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const PX = 6, GROUND = 30;
 
 const ENDINGS = {
-  slime: { strike: 'The slime saw it coming.', dance: 'The slime had a great time.', run: 'The slime just wanted to say hi.' },
-  bat: { strike: 'The bat has filed a bug report.', dance: 'The bat has better moves.', run: 'Bats are a lot.' },
-  none: { strike: 'The air never stood a chance.', dance: 'Nobody saw that.', run: 'Good cardio.' },
+  slime: { strike: 'RIP slime.', dance: 'I love dance parties.', run: 'Sometimes we don’t want to say hello.' },
+  bat: { strike: 'Bats are spooky.', dance: 'This bat has moves.', run: 'Still spooky.' },
+  none: { strike: 'Air has nothing on me.', dance: 'Always dance like no one is watching.', run: 'Cardio is good.' },
 };
 
 function draw(name, frame, x, y, flip) {
@@ -201,7 +204,9 @@ function scene(t) {
     draw('hero', act < 2.4 ? Math.floor(act * 4.5) % 2 : beat % 2, home, GROUND - hop, act < 2.4 && Math.floor(act * 2.2) % 2);
     if (foe) {
       const leave = Math.max(0, act - 2.2) * (W - meet) / 1.2;
-      draw(foe, Math.floor(act * 5), foeX + leave, foeY - (act < 2.2 ? Math.round(Math.abs(Math.cos(act * 7)) * 3) : 0));
+      const bounce = act < 2.2 ? Math.round(Math.abs(Math.cos(act * 7)) * 3) : 0;
+      if (foe === 'bat' && act < 2.2) draw('bat_dance', Math.floor(act * 4.5), foeX, GROUND - bounce, Math.floor(act * 2.2) % 2);
+      else draw(foe, Math.floor(act * 5), foeX + leave, foeY - bounce);
     }
   } else {
     const gone = home + 20, away = act < .8 ? act / .8 : act < 1.9 ? 1 : Math.max(0, 1 - (act - 1.9) / .8);
